@@ -1,0 +1,40 @@
+[project]
+name = "stage29-ai-assurance"
+version = "1.0.0"
+description = "A cheaper AI version is right on 98 of 100 made-up cases. Would you authorize it? No: 2 of 10 large refunds are wrong. Then two real AI models took a new test, and the cheaper one is refused again. Fictional bank, synthetic data."
+requires-python = ">=3.11"
+classifiers = ["License :: Other/Proprietary License", "Private :: Do Not Upload"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.6", "pip-audit>=2.7", "jsonschema>=4.20"]
+browser = ["playwright>=1.45"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["meridian*"]
+
+[tool.setuptools.package-data]
+"meridian.web" = ["static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "C4", "SIM"]
+ignore = ["S101", "S311", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S603", "S607", "S310"]
+"meridian/web/pages*.py" = ["E501"]  # HTML templates read better unwrapped
+"realruns/*.py" = ["E501"]  # prompts and whole sentences
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = ["browser: needs Playwright and Chromium"]
+addopts = "-ra"

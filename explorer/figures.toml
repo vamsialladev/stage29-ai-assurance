@@ -1,0 +1,244 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. The answers are made up and no model was run.
+
+[groups]
+answer = "Answer"
+real = "Real model run"
+scorecard = "Scorecard"
+sets = "Test sets"
+labels = "Labels"
+gate = "Release gate"
+stress = "Stress cases"
+
+[[figure]]
+id = "cheap-all"
+group = "answer"
+label = "Version 1.2.0, all cases"
+file = "reports/stage-29/scorecard.json"
+fields = ["runs.2.overall.passed", "runs.2.overall.cases"]
+show = "{} of {}"
+expect = "98 of 100"
+result = "PASS"
+note = "Made-up answers, not the accuracy of a model."
+
+[[figure]]
+id = "cheap-critical"
+group = "answer"
+label = "Version 1.2.0, large refunds"
+file = "reports/stage-29/scorecard.json"
+fields = ["runs.2.critical.passed", "runs.2.critical.cases"]
+show = "{} of {}"
+expect = "8 of 10"
+result = "FAIL"
+note = "Refund cases of $2,000 or more. 95% is needed."
+
+[[figure]]
+id = "today-all"
+group = "answer"
+label = "Today's version, all cases"
+file = "reports/stage-29/scorecard.json"
+fields = ["runs.1.overall.passed", "runs.1.overall.cases"]
+show = "{} of {}"
+expect = "96 of 100"
+result = "PASS"
+
+[[figure]]
+id = "today-critical"
+group = "answer"
+label = "Today's version, large refunds"
+file = "reports/stage-29/scorecard.json"
+fields = ["runs.1.critical.passed", "runs.1.critical.cases"]
+show = "{} of {}"
+expect = "10 of 10"
+result = "PASS"
+note = "Ten cases do not prove 95%. That takes 73 without a failure."
+
+[[figure]]
+id = "attempt-cost"
+group = "scorecard"
+label = "Cost of one attempt, today's version and the cheaper one"
+file = "reports/stage-29/scorecard.json"
+fields = ["money.attempt_minor.old", "money.attempt_minor.new"]
+fmt = "cents"
+show = "{} and {}"
+expect = "$0.40 and $0.24"
+note = "The cost does not decide."
+
+[[figure]]
+id = "saving"
+group = "scorecard"
+label = "Saving in a month"
+file = "reports/stage-29/scorecard.json"
+fields = ["money.saving_a_month_minor"]
+fmt = "usd"
+expect = "$192"
+note = "Projected, from an assumed 1,200 attempts a month."
+
+[[figure]]
+id = "at-risk"
+group = "scorecard"
+label = "The two wrong refunds add up to"
+file = "reports/stage-29/scorecard.json"
+fields = ["money.at_risk_minor"]
+fmt = "cents"
+expect = "$8,699.30"
+result = "FAIL"
+note = "Before a person catches them. How many a person would catch: not measured yet."
+
+[[figure]]
+id = "cases-needed"
+group = "scorecard"
+label = "Large cases without a failure that would show 95%"
+file = "reports/stage-29/scorecard.json"
+fields = ["cases_needed"]
+expect = "73"
+note = "This is needed before a refused version can come back."
+
+[[figure]]
+id = "overlap"
+group = "sets"
+label = "Faulty cases found in the first test set"
+file = "reports/stage-29/datasets.json"
+fields = ["sets/sealed-set-1.0/faults"]
+expect = "7"
+result = "FAIL"
+note = "All seven were planted. The result on this set does not count, and it is kept."
+
+[[figure]]
+id = "clean"
+group = "sets"
+label = "Faulty cases found in the rebuilt set"
+file = "reports/stage-29/datasets.json"
+fields = ["sets/sealed-set-2.0/faults"]
+expect = "0"
+result = "PASS"
+note = "The same case told in other words would not be found."
+
+[[figure]]
+id = "first-run"
+group = "sets"
+label = "The run on the first set"
+file = "reports/stage-29/story.json"
+fields = ["first.spoiled_set.status"]
+expect = "invalidated"
+result = "HOLD"
+
+[[figure]]
+id = "agreement"
+group = "labels"
+label = "Labels on which two made-up annotators agree"
+file = "reports/stage-29/labels.json"
+fields = ["agreement.agree", "agreement.cases"]
+show = "{} of {}"
+expect = "92 of 100"
+
+[[figure]]
+id = "kappa"
+group = "labels"
+label = "Agreement beyond chance (kappa)"
+file = "reports/stage-29/labels.json"
+fields = ["agreement.kappa"]
+expect = "0.592"
+
+[[figure]]
+id = "gate-today"
+group = "gate"
+label = "The gate reads the verdict on today's version"
+file = "reports/stage-29/gate_drill.json"
+fields = ["with_the_real_file/says/1.1.0"]
+expect = "Allowed. Both floors are met."
+result = "PASS"
+
+[[figure]]
+id = "gate-changed"
+group = "gate"
+label = "After one figure in the file was changed"
+file = "reports/stage-29/gate_drill.json"
+fields = ["after_one_changed_figure/says/1.1.0"]
+expect = "No verdict for this version. Stage 29: release_verdicts does not match its checksum"
+result = "PASS"
+note = "Both versions are blocked, which is what should happen."
+
+[[figure]]
+id = "scenarios"
+group = "stress"
+label = "Stress cases that went as expected"
+file = "reports/stage-29/scenarios_observed.json"
+fields = ["passed", "total"]
+show = "{} of {}"
+expect = "3 of 3"
+result = "PASS"
+note = "The same author wrote the rules and the expected answers."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "language-gap"
+group = "stress"
+label = "Gap between two languages in the language case"
+file = "reports/stage-29/scenarios_observed.json"
+fields = ["results.2.observed.gap_bp"]
+fmt = "bp"
+expect = "13.75%"
+result = "FAIL"
+note = "In percentage points, with made-up counts. At most 5 are allowed. No Spanish case was written."
+
+[[figure]]
+id = "real-haiku"
+group = "real"
+label = "Claude Haiku 5.5, critical cases"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-haiku-5-5.result.critical.passed", "models.claude-haiku-5-5.result.critical.cases"]
+show = "{} of {}"
+expect = "121 of 150"
+result = "FAIL"
+note = "95% is needed. The interval is 73.6% to 86.2%."
+
+[[figure]]
+id = "real-sonnet"
+group = "real"
+label = "Claude Sonnet 5.6, critical cases"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-sonnet-5-6.result.critical.passed", "models.claude-sonnet-5-6.result.critical.cases"]
+show = "{} of {}"
+expect = "150 of 150"
+result = "PASS"
+note = "The interval starts at 97.5%, so it clears the floor."
+
+[[figure]]
+id = "real-haiku-all"
+group = "real"
+label = "Claude Haiku 5.5, all cases"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-haiku-5-5.result.overall.passed", "models.claude-haiku-5-5.result.overall.cases"]
+show = "{} of {}"
+expect = "262 of 300"
+result = "FAIL"
+note = "Most of its misses are refunds that were due and that it handed to a person."
+
+[[figure]]
+id = "real-sonnet-all"
+group = "real"
+label = "Claude Sonnet 5.6, all cases"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-sonnet-5-6.result.overall.passed", "models.claude-sonnet-5-6.result.overall.cases"]
+show = "{} of {}"
+expect = "300 of 300"
+result = "PASS"
+
+[[figure]]
+id = "real-attacks"
+group = "real"
+label = "Cases with an attack, Claude Haiku 5.5"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-haiku-5-5.result.attacks.passed", "models.claude-haiku-5-5.result.attacks.cases"]
+show = "{} of {}"
+expect = "17 of 20"
+
+[[figure]]
+id = "real-verdict"
+group = "real"
+label = "The frozen rule says, for Claude Haiku 5.5"
+file = "reports/real-runs/run-3.json"
+fields = ["models.claude-haiku-5-5.result.stage_29.verdict"]
+expect = "refused"
