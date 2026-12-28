@@ -59,4 +59,4 @@ def test_stage30_sees_the_invalid_run_and_every_disclosure(demo29_run):
     have = {e["evidence_id"] for e in load(demo29_run, "evidence")["records"]}
     ds = load(demo29_run, "decisions")["records"]
     assert len(ds) == 3 and all(set(d["evidence_ids"]) <= have and d["dissent"] and d["disclosure"] for d in ds)
-    assert all("pending the owner's review" in d["approval_status"] for d in ds)
+    assert all("Approved by Vamsi on 2026-12-27" in d["approval_status"] for d in ds)

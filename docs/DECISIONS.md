@@ -54,33 +54,33 @@ refuses them any division's case, like any other tenant.
 ## Stage 29, assurance
 
 The owner approved the plan on 2026-12-25. An AI coding assistant (Claude Code) made the choices below while building. They and the three recommendations,
-[DEC-290001 to DEC-290003](stages/29/ASSURANCE_DECISION.md), are **drafted by AI, pending Vamsi's review**.
+[DEC-290001 to DEC-290003](stages/29/ASSURANCE_DECISION.md), are **drafted by AI and approved by Vamsi on 2026-12-27**.
 
-**D-97. Ten critical cases are enough for rule 1.0, and 73 are needed to reopen.** *(Drafted by AI, pending Vamsi's review.)* The rule asks for 95% on at least ten critical cases, so version 1.1.0 is allowed with 10 of 10.
+**D-97. Ten critical cases are enough for rule 1.0, and 73 are needed to reopen.** *(Approved by Vamsi on 2026-12-27.)* The rule asks for 95% on at least ten critical cases, so version 1.1.0 is allowed with 10 of 10.
 That does not prove 95%, and every verdict says so. A refused version, or a new one beside an allowed one, needs at least 73 critical cases and no failure. The app checks that. It is a setting beside the rule, so it is not frozen with it.
 
-**D-98. A verdict may be stricter than the rule, never kinder.** *(Drafted by AI, pending Vamsi's review.)* The risk officer can refuse a version that meets every floor. Nobody can allow one that does not.
+**D-98. A verdict may be stricter than the rule, never kinder.** *(Approved by Vamsi on 2026-12-27.)* The risk officer can refuse a version that meets every floor. Nobody can allow one that does not.
 
-**D-99. An invalid run stays in the records.** *(Drafted by AI, pending Vamsi's review.)* The first test set holds seven planted overlaps. The run on it is kept, marked invalid and exported with that mark.
+**D-99. An invalid run stays in the records.** *(Approved by Vamsi on 2026-12-27.)* The first test set holds seven planted overlaps. The run on it is kept, marked invalid and exported with that mark.
 
-**D-100. Two cases count as the same at 90% shared pieces.** *(Drafted by AI, pending Vamsi's review.)* The planted ones share 93% or more, and the closest two different cases share 76%. The same case in other words is not found.
+**D-100. Two cases count as the same at 90% shared pieces.** *(Approved by Vamsi on 2026-12-27.)* The planted ones share 93% or more, and the closest two different cases share 76%. The same case in other words is not found.
 
-**D-101. Permissions belong to a person, not only to a role.** *(Drafted by AI, pending Vamsi's review.)* They are read at every step. An engineering role can never hold the permission to decide, and whoever prepared the test set cannot decide on it.
+**D-101. Permissions belong to a person, not only to a role.** *(Approved by Vamsi on 2026-12-27.)* They are read at every step. An engineering role can never hold the permission to decide, and whoever prepared the test set cannot decide on it.
 
-**D-102. The signature is an integrity check with a public key.** *(Drafted by AI, pending Vamsi's review.)* It shows a changed byte. It does not prove who signed, and no text here says that it does.
+**D-102. The signature is an integrity check with a public key.** *(Approved by Vamsi on 2026-12-27.)* It shows a changed byte. It does not prove who signed, and no text here says that it does.
 
-**D-103. Stages 22 and 29 read each other's files.** *(Drafted by AI, pending Vamsi's review.)* Stage 29 judges what Stage 22 submits, and Stage 22 reads the verdict. The verdict file holds no Git revision, so a second
+**D-103. Stages 22 and 29 read each other's files.** *(Approved by Vamsi on 2026-12-27.)* Stage 29 judges what Stage 22 submits, and Stage 22 reads the verdict. The verdict file holds no Git revision, so a second
 round gives the same files. On an empty folder Stage 22 starts with its stand-in, and a test keeps the two equal.
 
-**D-104. There is no Spanish test case.** *(Drafted by AI, pending Vamsi's review.)* The language rule is tested with made-up counts. Every verdict says that only English was tested.
+**D-104. There is no Spanish test case.** *(Approved by Vamsi on 2026-12-27.)* The language rule is tested with made-up counts. Every verdict says that only English was tested.
 
-**D-105. No AI model.** *(Drafted by AI, pending Vamsi's review.)* Scoring compares an answer with a key, and a person must be able to repeat it by hand ([why](stages/29/ARCHITECTURE.md#why-there-is-no-ai-model)).
+**D-105. No AI model.** *(Approved by Vamsi on 2026-12-27.)* Scoring compares an answer with a key, and a person must be able to repeat it by hand ([why](stages/29/ARCHITECTURE.md#why-there-is-no-ai-model)).
 
 ## The real model run
 
-**D-150. Real models are asked beside the apps, never inside them.** *(Drafted by AI, pending Vamsi's review.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
+**D-150. Real models are asked beside the apps, never inside them.** *(Approved by Vamsi on 2026-12-27.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
 
-**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Drafted by AI, pending Vamsi's review.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
+**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Approved by Vamsi on 2026-12-27.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
 
 ## About this public copy
 

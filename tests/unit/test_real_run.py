@@ -68,7 +68,7 @@ def test_the_note_is_on_the_first_page_of_the_app(demo29_run, monkeypatch):
     from meridian.web import snapshot
     monkeypatch.setenv("MERIDIAN_OUT", str(demo29_run[1]))
     pages = snapshot.build_29(demo29_run[2])
-    assert "Drafted by an AI assistant, not reviewed yet" in pages["index.html"]
+    assert "Drafted by an AI assistant and approved by Vamsi on 2026-12-27" in pages["index.html"]
     assert sum("same question with real models" in x for x in pages.values()) == 1
 
 

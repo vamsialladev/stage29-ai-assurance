@@ -23,7 +23,7 @@ Stage 29 asks for 95% on all cases and 95% on the critical ones, and the gate of
 | Before | Do not authorize version 1.2.0. The answers of both versions are made up. |
 | Now | That answer stays. New: by the same rule Claude Haiku 5.5 would be refused and Claude Sonnet 5.6 allowed. The cheaper model is again the one that fails on critical cases. |
 
-It concerns DEC-290001. The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.
+It concerns DEC-290001. The changed recommendations were drafted by an AI assistant and approved by Vamsi on 2026-12-27. No independent person has reviewed them.
 
 The app of this stage still calls no model. Its saved figures and decisions are the ones from before the run, and its first page points to this one.
 
