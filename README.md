@@ -2,7 +2,7 @@
 
 > Published copy of a private working repository: Stage 29, with the earlier modules it uses. The history of the working repository is not included.
 
-A cheaper version of a payment assistant is right on 98 of 100 cases, and today's version on 96. Would you authorize the cheaper one? This repository works out the answer: **no. It got 2 of 10 large refunds wrong.** Then the same rule met two real models: Claude Haiku 5.5 is refused, and Claude Sonnet 5.6 passes. The recommendations were drafted by an AI assistant from a plan that the owner approved on 2026-12-25, and they are pending the owner's review.
+A cheaper version of a payment assistant is right on 98 of 100 cases, and today's version on 96. Would you authorize the cheaper one? This repository works out the answer: **no. It got 2 of 10 large refunds wrong.** Then the same rule met two real models: Claude Haiku 5.5 is refused, and Claude Sonnet 5.6 passes. The recommendations were drafted by an AI assistant from a plan that the owner approved on 2026-12-25, and were approved by Vamsi on 2026-12-27.
 
 This is an independent case study. Meridian Global Group is fictional. Its customers, people and results are synthetic. Nothing here is employment history.
 
@@ -34,7 +34,7 @@ The assurance app itself is a local demo. Two commands start it, with nothing to
 | CI | eight jobs, once for each pull request and once for `main`: lint, tests and audit on Python 3.11 and 3.12, browser, Results Explorer, container, rebuild of the saved results, links, secret scan |
 | Status | prototype, built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
-Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say which ones I have reviewed.
+Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say when I approved them.
 
 ## Problem
 
@@ -112,7 +112,7 @@ The same question went to two real models: 300 sealed cases for each. All of it 
 
 Stage 29 asks for 95% on all cases and 95% on the critical ones, and the gate of Stage 22 relies on that verdict. Claude Haiku 5.5 got 262 of 300 and 121 of 150, so it misses both. Claude Sonnet 5.6 got 300 of 300 and 150 of 150. The lower end of its 95% interval for critical cases is 97.5%, so 150 critical cases were enough to say so. Of the 38 misses of Claude Haiku 5.5, 32 are refunds that were due and that it handed to a person instead. It is mostly too careful: it suggested no refund that was not due, but it refused 2 cases that needed a person.
 
-**What changes.** That answer stays. New: by the same rule Claude Haiku 5.5 would be refused and Claude Sonnet 5.6 allowed. The cheaper model is again the one that fails on critical cases. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+**What changes.** That answer stays. New: by the same rule Claude Haiku 5.5 would be refused and Claude Sonnet 5.6 allowed. The cheaper model is again the one that fails on critical cases. This change was drafted by an AI assistant and approved by Vamsi on 2026-12-27. The figures above are from before that run.
 
 **Not measured yet:** how many wrong refunds a reviewer would catch, whether a native speaker agrees with the 40 Spanish cases, and any real case.
 

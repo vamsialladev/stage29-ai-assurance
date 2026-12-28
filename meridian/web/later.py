@@ -29,6 +29,7 @@ def note(site: str) -> str:
     return ('<section class="panel"><h2>Later: the same question with real models</h2>'
             f'<p>{escape(x["short"], quote=False)}</p>'
             f'<p><strong>What changes:</strong> {escape(x["after"], quote=False)}</p>'
-            f'<p class="label">{escape(s["label"])}, {s["days"][0]}. Drafted by an AI assistant, not reviewed yet. The '
+            f'<p class="label">{escape(s["label"])}, {s["days"][0]}. Drafted by an AI assistant and approved by '
+            "Vamsi on 2026-12-27. The "
             "figures on this page are from before that run, and this app still calls no model. Details: "
             f"docs/stages/{stage}/REAL_MODEL_RUN.md</p></section>")
